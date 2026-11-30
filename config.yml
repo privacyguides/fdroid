@@ -1,6 +1,7 @@
 repo_url: https://fdroid.privacyguides.org/fdroid/repo
 repo_name: Privacy Guides
 repo_description: Privacy Guides hosts its own apps and select third-party applications here. We only host official binaries and grab updates at least once daily. Third party applications may be hosted if they have some relevance to the Privacy Guides community, but are not endorsed by Privacy Guides.
+repo_icon: icon.png
 
 keystore: keystore.keystore
 
@@ -12,6 +13,20 @@ keystorepass: {env: KEYSTORE_PASS}
 keypass: {env: KEY_PASS}
 keydname: {env: KEY_DNAME}
 
+archive_older: 0
+
 mirrors:
+  - url: https://mirror.triplebit.org/fdroid/privacyguides/fdroid
+    countryCode: US
+  # Same server as mirror.triplebit.org, reachable without DNS or SNI.
+  - url: https://103.17.154.77/fdroid/privacyguides/fdroid
+    countryCode: US
+    worksWithoutSNI: true
+  - url: https://[2602:f81c:83:300::77]/fdroid/privacyguides/fdroid
+    countryCode: US
+    worksWithoutSNI: true
+  - url: http://dq3adgdcjnefpafimc4xpwiyfm2vhnqi5m3kmnfmy4bre33xll27paad.onion/fdroid/privacyguides/fdroid
   - url: https://privacyguides.github.io/fdroid
+    countryCode: US
   - url: https://privacyguides-fdroid.b-cdn.net/fdroid
+    countryCode: SI

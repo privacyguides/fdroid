@@ -7,6 +7,7 @@ on:
       - '.github/workflows/build.yml'
       - 'apps.json'
       - 'config.yml'
+      - 'icon.png'
       - 'requirements.txt'
   workflow_dispatch:
   schedule:
@@ -51,6 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p fdroid/repo
+          cp icon.png fdroid/icon.png
           echo "${KEYSTORE}" | base64 -d > fdroid/keystore.keystore
           cp config.yml fdroid/config.yml
           chmod 600 fdroid/keystore.keystore fdroid/config.yml
@@ -342,3 +344,30 @@ jobs:
           secret_key: ${{ secrets.GARAGE_SECRET_KEY }}
           source_dir: "static/"
           target_dir: "/"
+
+  mirror:
+    name: Deploy to mirror.triplebit.org
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: public
+
+      - name: Rsync to mirror
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_mirror
+          chmod 600 ~/.ssh/id_mirror
+          # Pinned host key; never trust-on-first-use from a CI runner.
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The server pins this key to the repo directory with rrsync, so the
+          # remote path is relative to /mnt/storage/fdroid/privacyguides/fdroid.
+          rsync -rlt --chmod=D755,F644 --delete --delay-updates \
+            -e "ssh -i ~/.ssh/id_mirror -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            public/ fdroid-privacyguides@mirror.triplebit.org:./
+        env:
+          SSH_KEY: ${{ secrets.ACTIONS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.MIRROR_KNOWN_HOSTS }}

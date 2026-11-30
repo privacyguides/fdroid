@@ -4,9 +4,21 @@ Privacy Guides hosts its own apps and select third-party applications here. We o
 
 ## Install
 
-**<https://fdroid.privacyguides.org/fdroid/repo/>**
-
 ![](https://fdroid.privacyguides.org/fdroid/repo/index.png)
+
+You can manually paste any of the following addresses into F-Droid depending on what is available on your network (see more mirrors in `config.yml`):
+
+```
+https://fdroid.privacyguides.org/fdroid/repo?fingerprint=14E81B3EB0D5682C6E822D2840E89685B2419E9188FC643C072433DCFA5C69B7
+```
+
+```
+https://103.17.154.77/fdroid/privacyguides/fdroid/repo?fingerprint=14E81B3EB0D5682C6E822D2840E89685B2419E9188FC643C072433DCFA5C69B7
+```
+
+```
+http://dq3adgdcjnefpafimc4xpwiyfm2vhnqi5m3kmnfmy4bre33xll27paad.onion/fdroid/privacyguides/fdroid/repo?fingerprint=14E81B3EB0D5682C6E822D2840E89685B2419E9188FC643C072433DCFA5C69B7
+```
 
 Repository signing key fingerprint (SHA-256):
 
