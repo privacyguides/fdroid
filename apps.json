@@ -15,9 +15,9 @@
   },
   {
     "source": "github",
-    "repo": "grapheneos/appstore",
+    "repo": "triplebit/appstore",
     "category": "App Store & Updater",
     "prerelease": false,
-    "fastlane": true
+    "fastlane": false
   }
 ]

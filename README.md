@@ -36,9 +36,9 @@ The following apps are available from this repo:
 
   - [Skylight Wallet](https://skylight.magicgrants.org/) ([GitHub Releases](https://github.com/MAGICGrants/skylight-wallet/releases))
 
-- **Author: [GrapheneOS](https://grapheneos.org/)**
+- **Author: [Triplebit](https://www.triplebit.org/)**
 
-  - App Store ([GitHub Releases](https://github.com/GrapheneOS/AppStore/releases))
+  - Triplebit Apps ([GitHub Releases](https://github.com/triplebit/AppStore/releases))
 
 Privacy Guides does not endorse any apps we host here outside the fact that we have downloaded them from a secure original source. Apps can be submitted for inclusion if they demonstrate a particular need and have some relevance to the Privacy Guides community.
 
